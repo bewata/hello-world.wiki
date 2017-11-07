@@ -27,16 +27,16 @@ Nov. 7th 2017
 ----
 * **APIs for web Manager and web Controller which used by onlineCore**
 * **Contents**
-   - temperature
-   - humidity 
-   - mode 
-   - chamber name 
-   - chamber datetime 
-   - (pressure) 
-   - graph data 
+   - [temperature](#temp)
+   - [humidity](#humi)
+   - [mode](#mode)
+   - [chamber name](#cname) 
+   - [chamber datetime](#cdate)
+   - [(pressure)](#press)
+   - [graph data](#gcsv) 
 
 ----
-1. Temperature
+1. <a name="temp">**Temperature**
 * **Function**
 monitor temperature PV, SV, High Limit, Lo Limit  
 * **URL**  
@@ -56,7 +56,7 @@ none
 {"temp":
     {"limit_high": high limit temperature,
      "limit_low": low limit temperature,
-     "monitored": temperature PC,
+     "monitored": temperature PV,
      "target": temperature SV,
     }
  }
@@ -80,6 +80,58 @@ http://172.20.192.99/app/app.app?temp=[]
 }
 ```
 ----
+2. <a name="humi">**humidity**
+
+* **Function**
+monitor humidity PV, SV, High Limit, Lo Limit  
+* **URL**  
+/app/app.app  
+* ** Method**  
+GET  
+* **URL parameters**  
+   * required  
+humi=[]  
+   * optional  
+none  
+* **Success Response**  
+   * code  
+none  
+   * **content**  
+```
+{"humi":
+    {"limit_high": high limit humidity,
+     "limit_low": low limit humidity,
+     "monitored": humidity PV,
+     "target": humidity SV,
+    }
+ }
+````
+* **Error Response**  
+   * code  
+none
+   * content  
+{item: {"error": error information}}
+* **sample**  
+    * request  
+http://172.20.192.99/app/app.app?humi=[]
+    * response  
+```
+{ "humi": {
+"limit_high": 150.0,
+"limit_low": -70.0,
+ "monitored": 53.9,
+ "target": 100.0
+ }
+}
+```
+
+3. <a name="mode">**mode**
+
+4. <a name="cname">**chamber name**
+
+5. <a name="cdate">**chamber datetime**
+
+6. <a name="gcsv">**graph data**
 
 
 
